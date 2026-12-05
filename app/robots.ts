@@ -1,12 +1,9 @@
 import type { MetadataRoute } from "next";
-import { personalInfo } from "@/data/personal";
-
-const BASE_URL = personalInfo.siteUrl;
+import { SITE_URL } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/" },
-    sitemap: `${BASE_URL}/sitemap.xml`,
-    host: BASE_URL,
+    rules: { userAgent: "*", allow: "/", disallow: "/api/" },
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

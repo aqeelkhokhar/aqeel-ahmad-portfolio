@@ -73,7 +73,7 @@ export function Experience() {
                     {job.location} · {job.type}
                   </span>
                   {job.current && (
-                    <span className="mt-1 inline-flex items-center gap-2 self-start rounded bg-deep px-2.5 py-[5px] font-mono text-[10.5px] font-semibold uppercase leading-none tracking-[0.14em] text-deep-fg">
+                    <span className="mt-1 inline-flex items-center gap-2 self-start rounded bg-deep px-2.5 py-[5px] font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.14em] text-deep-fg">
                       <span className="h-1.5 w-1.5 rounded-full bg-accent-light" aria-hidden="true" />
                       Current
                     </span>
@@ -98,7 +98,7 @@ export function Experience() {
                       contentClassName="pb-4"
                       closedLabel={`Show ${rest.length} more`}
                       openLabel="Show less"
-                      buttonClassName="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase leading-none tracking-[0.12em] text-accent-deep transition-colors hover:text-foreground"
+                      buttonClassName="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-semibold uppercase leading-none tracking-[0.12em] text-accent-deep transition-colors hover:text-foreground"
                     >
                       <Bullets items={rest} />
                     </Disclosure>

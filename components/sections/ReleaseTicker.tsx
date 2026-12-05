@@ -11,7 +11,7 @@ export function ReleaseTicker() {
           <span className="h-[7px] w-[7px] flex-none bg-primary-foreground" />
           <span className="font-semibold">{releaseId(i)}</span>
           <span>{p.title}</span>
-          <span className="opacity-65">{p.period}</span>
+          <span className="opacity-90">{p.period}</span>
         </span>
       ))}
     </div>

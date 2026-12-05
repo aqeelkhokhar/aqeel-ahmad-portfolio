@@ -52,7 +52,7 @@ export function Navbar() {
         aria-label="Primary"
         className="wrap flex items-center gap-[clamp(12px,2vw,28px)] py-3"
       >
-        <a href="#home" className="mr-auto flex min-w-0 items-center gap-3" aria-label="Back to top">
+        <a href="#home" className="mr-auto flex min-h-11 min-w-0 items-center gap-3">
           <span
             className="grid h-[34px] w-[34px] flex-none place-items-center rounded-md bg-primary font-heading text-[15px] font-extrabold tracking-[-0.04em] text-primary-foreground"
             aria-hidden="true"
@@ -63,7 +63,7 @@ export function Navbar() {
             <span className="whitespace-nowrap font-heading text-[17px] font-bold tracking-[-0.02em]">
               {personalInfo.name}
             </span>
-            <span className="whitespace-nowrap font-mono text-[10.5px] font-medium uppercase leading-[1.4] tracking-[0.14em] text-muted-foreground">
+            <span className="whitespace-nowrap font-mono text-[11px] font-medium uppercase leading-[1.4] tracking-[0.14em] text-muted-foreground">
               {brandLabel}
             </span>
           </span>
@@ -104,7 +104,7 @@ export function Navbar() {
           onClick={() => setMenuOpen((o) => !o)}
           aria-expanded={menuOpen}
           aria-controls="site-menu"
-          className="inline-flex flex-none items-center gap-2.5 rounded-md border border-border bg-card px-3.5 py-2.5 font-mono text-xs font-semibold uppercase leading-none tracking-[0.14em] lg:hidden"
+          className="inline-flex flex-none items-center gap-2.5 min-h-11 rounded-md border border-border bg-card px-3.5 py-2.5 font-mono text-xs font-semibold uppercase leading-none tracking-[0.14em] lg:hidden"
         >
           <span className="flex w-4 flex-col gap-1" aria-hidden="true">
             <span

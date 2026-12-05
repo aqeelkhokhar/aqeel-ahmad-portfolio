@@ -34,7 +34,7 @@ export function Trust() {
                 const body = (
                   <>
                     <span className="flex items-center justify-between gap-2.5">
-                      <span className="inline-flex items-center gap-2 rounded-[5px] bg-tint px-[9px] py-[5px] font-mono text-[10.5px] font-semibold uppercase leading-none tracking-[0.14em] text-accent-deep">
+                      <span className="inline-flex items-center gap-2 rounded-[5px] bg-tint px-[9px] py-[5px] font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.14em] text-accent-deep">
                         <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
                         {card.source}
                       </span>
@@ -103,7 +103,7 @@ export function Trust() {
                       </blockquote>
                       <figcaption className="flex flex-col gap-0.5 border-t border-border pt-4">
                         <span className="text-[14.5px] font-semibold leading-[1.3]">{t.name}</span>
-                        <span className="font-mono text-[10.5px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-muted-foreground">
+                        <span className="font-mono text-[11px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-muted-foreground">
                           {t.role}
                           {t.company ? ` · ${t.company}` : ""}
                         </span>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { projects, releaseType } from "@/data/projects";
 import { shipItems } from "@/data/ship";
 import { showLedger } from "@/lib/ledger";
@@ -20,6 +21,23 @@ export function WhatIShip() {
         <div className="grid grid-cols-2 gap-px border-x border-border bg-border min-[600px]:grid-cols-3 lg:grid-cols-6">
           {shipItems.map((item) => {
             const text = <span className="text-[14.5px] leading-[1.5] text-ink2">{item.text}</span>;
+            if (item.href) {
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="flex min-w-0 flex-col gap-2.5 bg-card px-5 pb-6 pt-[22px] transition-[background-color,box-shadow] duration-300 hover:bg-tint hover:shadow-[inset_0_-2px_0_hsl(var(--primary))]"
+                >
+                  <span className="flex flex-wrap items-center justify-between gap-2">
+                    <Label>{item.label}</Label>
+                    <span className="whitespace-nowrap font-mono text-[11px] font-medium leading-none text-primary">
+                      Details →
+                    </span>
+                  </span>
+                  {text}
+                </Link>
+              );
+            }
             if (!item.filter) {
               return (
                 <div key={item.label} className="flex min-w-0 flex-col gap-2.5 bg-card px-5 pb-6 pt-[22px]">

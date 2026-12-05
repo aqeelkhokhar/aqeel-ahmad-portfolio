@@ -135,6 +135,8 @@ export type ShipItem = {
   text: string;
   /** Ledger filter this cell jumps to, when it maps to one. */
   filter?: "Mobile" | "Web";
+  /** Service page this cell links to, when it has no ledger filter. */
+  href?: string;
 };
 
 export type ProofCard = {

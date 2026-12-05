@@ -5,11 +5,14 @@ import { RevealObserver } from "@/components/motion/RevealObserver";
 import { SectionHeading } from "@/components/SectionHeading";
 import { TechChip } from "@/components/TechChip";
 import { Footer } from "@/components/sections/Footer";
+import { SubpageHeader } from "@/components/pages/SubpageHeader";
 import { buttonVariants } from "@/components/ui/button";
 import { personalInfo } from "@/data/personal";
 import { projects } from "@/data/projects";
 import type { TrackLandingData } from "@/data/tracks";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/JsonLd";
+import { AREA_SERVED, PERSON_ID, WEBSITE_ID, abs, breadcrumbLd, graph } from "@/lib/seo";
 
 const stripBold = (s: string) => s.replace(/\*\*(.+?):\*\*\s*/, "$1: ");
 
@@ -18,31 +21,39 @@ export function TrackLanding({ track }: { track: TrackLandingData }) {
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
+  const ld = graph(
+    {
+      "@type": "WebPage",
+      "@id": `${abs(track.path)}#webpage`,
+      url: abs(track.path),
+      name: track.metaTitle,
+      description: track.metaDescription,
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": `${abs(track.path)}#service` },
+      inLanguage: "en",
+    },
+    {
+      "@type": "Service",
+      "@id": `${abs(track.path)}#service`,
+      name: track.headline.replace(/\.$/, ""),
+      serviceType: track.path === "/mobile" ? "Mobile app development" : "Web and frontend development",
+      description: track.metaDescription,
+      url: abs(track.path),
+      provider: { "@id": PERSON_ID },
+      areaServed: AREA_SERVED,
+    },
+    breadcrumbLd([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+      { name: track.path === "/mobile" ? "Mobile app development" : "Web and frontend development", path: track.path },
+    ])
+  );
+
   return (
     <>
+      <JsonLd data={ld} />
       <RevealObserver />
-      <header className="border-b border-border">
-        <div className="container flex h-16 items-center justify-between gap-4">
-          <Link href="/" className="font-heading text-lg font-semibold tracking-tight">
-            {personalInfo.name}
-            <span className="text-primary">.</span>
-          </Link>
-          <nav className="flex items-center gap-4">
-            <Link href="/" className="label-mono hidden text-muted-foreground hover:text-foreground sm:inline">
-              Full portfolio
-            </Link>
-            <a
-              href={personalInfo.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(buttonVariants({ size: "sm" }))}
-            >
-              <CalendarCheck className="h-4 w-4" />
-              Book a call
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SubpageHeader />
 
       <main>
         <section className="container pb-14 pt-16 sm:pt-24">
@@ -122,7 +133,11 @@ export function TrackLanding({ track }: { track: TrackLandingData }) {
                     <span>{p.period}</span>
                     <span>{p.role}</span>
                   </div>
-                  <h3 className="mt-3 font-heading text-xl font-semibold tracking-tight">{p.title}</h3>
+                  <h3 className="mt-3 font-heading text-xl font-semibold tracking-tight">
+                    <Link href={`/work/${p.slug}`} className="transition-colors hover:text-primary">
+                      {p.title}
+                    </Link>
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
                   <ul className="mt-4 flex-1 space-y-2">
                     {p.highlights.slice(0, 3).map((h) => (

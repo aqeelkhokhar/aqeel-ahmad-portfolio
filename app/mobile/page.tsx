@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import { TrackLanding } from "@/components/TrackLanding";
 import { tracks } from "@/data/tracks";
+import { pageMetadata } from "@/lib/seo";
 
 const t = tracks.mobile;
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: t.metaTitle,
   description: t.metaDescription,
-  alternates: { canonical: t.path },
-  openGraph: { title: t.metaTitle, description: t.metaDescription, url: t.path, type: "profile" },
-};
+  path: t.path,
+  type: "profile",
+});
 
 export default function MobilePage() {
   return <TrackLanding track={t} />;

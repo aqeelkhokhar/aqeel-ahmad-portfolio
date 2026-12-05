@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ExternalLink, Github } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -77,7 +78,6 @@ function FeaturedCard({ p, onOpen }: { p: Release; onOpen: () => void }) {
       type="button"
       data-feat
       onClick={onOpen}
-      aria-label={`Open case study: ${p.title}`}
       className="group flex shrink-0 basis-[84%] snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card text-left transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1.5 hover:border-primary hover:shadow-[0_24px_48px_-28px_rgba(22,32,27,0.35)] md:basis-auto"
     >
       <div className="relative grid aspect-[16/11] w-full place-items-center overflow-hidden border-b border-border bg-tint">
@@ -94,7 +94,7 @@ function FeaturedCard({ p, onOpen }: { p: Release; onOpen: () => void }) {
             <ProductMock config={mockFor(p)} />
           </div>
         )}
-        <span className="absolute left-3.5 top-3.5 rounded border border-border bg-card px-[9px] py-[5px] font-mono text-[10.5px] font-semibold uppercase leading-none tracking-[0.12em]">
+        <span className="absolute left-3.5 top-3.5 rounded border border-border bg-card px-[9px] py-[5px] font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.12em]">
           {p.type}
         </span>
         <span className="absolute right-3.5 top-3.5 font-mono text-[11.5px] font-semibold leading-none tracking-[0.06em] text-primary">
@@ -110,7 +110,7 @@ function FeaturedCard({ p, onOpen }: { p: Release; onOpen: () => void }) {
           {p.description}
         </span>
         <div className="flex items-start gap-2.5 rounded-[10px] bg-tint px-3.5 py-3">
-          <span className="flex-none font-mono text-[10px] font-semibold uppercase leading-[1.6] tracking-[0.14em] text-accent-deep">
+          <span className="flex-none font-mono text-[11px] font-semibold uppercase leading-[1.6] tracking-[0.14em] text-accent-deep">
             Result
           </span>
           <span className="text-sm font-semibold leading-[1.45]">
@@ -232,7 +232,7 @@ export function Projects() {
         <div
           role="tablist"
           aria-label="Featured work position"
-          className="mt-4 flex justify-center gap-1.5 md:hidden"
+          className="mt-1 flex justify-center md:hidden"
         >
           {featured.map((p, i) => (
             <button
@@ -245,11 +245,16 @@ export function Projects() {
                 const s = cardStep();
                 if (s) s.el.scrollTo({ left: i * s.width, behavior: "smooth" });
               }}
-              className={cn(
-                "h-1.5 rounded-sm transition-[width,background-color] duration-300",
-                i === featIdx ? "w-5 bg-primary" : "w-1.5 bg-border"
-              )}
-            />
+              className="flex h-11 min-w-6 items-center justify-center px-[3px]"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "block h-1.5 rounded-sm transition-[width,background-color] duration-300",
+                  i === featIdx ? "w-5 bg-primary" : "w-1.5 bg-border"
+                )}
+              />
+            </button>
           ))}
         </div>
 
@@ -280,14 +285,14 @@ export function Projects() {
                   aria-selected={on}
                   onClick={() => pickFilter(f.label)}
                   className={cn(
-                    "inline-flex items-center gap-2 rounded-[7px] px-[13px] py-[9px] text-sm font-semibold leading-none transition-colors duration-300",
+                    "inline-flex min-h-11 items-center gap-2 rounded-[7px] px-[13px] py-[9px] text-sm md:min-h-0 font-semibold leading-none transition-colors duration-300",
                     on
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {f.label}
-                  <span className="font-mono text-[11px] font-medium opacity-70">
+                  <span className="font-mono text-[11px] font-medium opacity-90">
                     {all.filter(f.test).length}
                   </span>
                 </button>
@@ -303,7 +308,6 @@ export function Projects() {
               key={`${filter}-${p.slug}`}
               type="button"
               onClick={() => setOpenIndex(p.index)}
-              aria-label={`Open case study: ${p.title}`}
               style={{ animationDelay: `${Math.min(i, 8) * 45}ms` }}
               className={cn(
                 "reveal-up group grid w-full grid-cols-1 items-start gap-x-10 gap-y-2.5 border-b border-border px-[clamp(8px,2vw,20px)] py-[26px] text-left transition-[background-color,box-shadow] duration-300 hover:bg-card hover:shadow-[inset_3px_0_0_hsl(var(--primary))] md:grid-cols-[150px_minmax(0,1fr)_200px]",
@@ -338,7 +342,7 @@ export function Projects() {
               </span>
 
               <span className="flex items-center justify-between gap-2.5 md:flex-col md:items-end md:justify-start">
-                <span className="rounded border border-border px-[9px] py-[5px] font-mono text-[10.5px] font-medium uppercase leading-none tracking-[0.14em]">
+                <span className="rounded border border-border px-[9px] py-[5px] font-mono text-[11px] font-medium uppercase leading-none tracking-[0.14em]">
                   {p.type}
                 </span>
                 <span className="hidden text-right font-mono text-[11.5px] leading-[1.5] text-muted-foreground md:block">
@@ -352,12 +356,13 @@ export function Projects() {
           ))}
         </div>
 
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
         {!expanded && filtered.length > LIMIT_PHONE && (
           <button
             type="button"
             onClick={() => setExpanded(true)}
             className={cn(
-              "mt-7 inline-flex items-center gap-3 rounded-lg border border-border px-[22px] py-4 text-[15px] font-semibold leading-none transition-colors hover:border-foreground hover:bg-card",
+              "inline-flex items-center gap-3 rounded-lg border border-border px-[22px] py-4 text-[15px] font-semibold leading-none transition-colors hover:border-foreground hover:bg-card",
               filtered.length <= LIMIT_WIDE && "md:hidden"
             )}
           >
@@ -367,6 +372,14 @@ export function Projects() {
             </span>
           </button>
         )}
+          <Link
+            href="/work"
+            className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-accent-deep transition-colors hover:text-foreground"
+          >
+            Browse all case studies
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </div>
 
       <Dialog open={open !== null} onOpenChange={(o) => !o && setOpenIndex(null)}>
@@ -479,6 +492,14 @@ function ReleaseDialogBody({
             </span>
           ))}
         </div>
+
+        <Link
+          href={`/work/${open.slug}`}
+          className="inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-semibold text-accent-deep transition-colors hover:text-foreground"
+        >
+          Open the full case study page
+          <span aria-hidden="true">→</span>
+        </Link>
 
         {links.length > 0 && (
           <div className="flex flex-wrap gap-3">

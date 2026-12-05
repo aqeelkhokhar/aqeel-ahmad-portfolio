@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { landingPath, regionPages, servicePages } from "@/data/landings";
 import { navItems } from "@/data/nav";
 import { personalInfo } from "@/data/personal";
 import { socialLinks } from "@/data/social";
@@ -6,7 +8,7 @@ import { brandLabel } from "@/lib/brand";
 import { whatsappLink } from "@/lib/utils";
 
 const heading = "label-mono mb-1 text-accent-light";
-const link = "text-[15.5px] text-deep-fg transition-colors hover:text-accent-light";
+const link = "inline-flex min-h-11 items-center text-[15.5px] text-deep-fg transition-colors hover:text-accent-light";
 
 // Shared by the home page and the track landing pages, so section links are
 // root-relative ("/#services").
@@ -15,7 +17,7 @@ export function Footer() {
 
   return (
     <footer className="overflow-hidden bg-deep text-deep-fg">
-      <div className="wrap grid gap-10 pb-[clamp(40px,5vw,64px)] pt-[clamp(56px,7vw,96px)] sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
+      <div className="wrap grid gap-10 pb-[clamp(40px,5vw,64px)] pt-[clamp(56px,7vw,96px)] sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(2,minmax(0,1fr))_minmax(0,1.3fr)_minmax(0,0.8fr)]">
         <div className="flex max-w-[520px] flex-col items-start gap-5 sm:col-span-2 lg:col-span-1">
           <span className="inline-flex items-center gap-2.5 rounded-full border border-deep-line px-3 py-[7px] font-mono text-[11px] font-medium uppercase leading-none tracking-[0.14em] text-deep-muted">
             <span className="relative flex h-[7px] w-[7px] flex-none" aria-hidden="true">
@@ -47,16 +49,40 @@ export function Footer() {
           </p>
         </div>
 
-        <nav aria-label="Footer" className="flex flex-col gap-3">
+        <nav aria-label="Footer" className="flex flex-col items-start">
           <span className={heading}>Navigate</span>
           {navItems.map((item) => (
             <a key={item.id} href={`/#${item.id}`} className={link}>
               {item.label}
             </a>
           ))}
+          <Link href="/work" className={link}>
+            Case studies
+          </Link>
         </nav>
 
-        <div className="flex min-w-0 flex-col gap-3">
+        <nav aria-label="Services" className="flex flex-col items-start">
+          <span className={heading}>Services</span>
+          <Link href="/mobile" className={link}>
+            Mobile apps
+          </Link>
+          <Link href="/frontend" className={link}>
+            Web and frontend
+          </Link>
+          {servicePages.map((p) => (
+            <Link key={p.slug} href={landingPath(p)} className={link}>
+              {p.label}
+            </Link>
+          ))}
+          <span className={`${heading} mt-5`}>Markets</span>
+          {regionPages.map((p) => (
+            <Link key={p.slug} href={landingPath(p)} className={link}>
+              {p.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex min-w-0 flex-col items-start">
           <span className={heading}>Contact</span>
           <a href={`mailto:${personalInfo.email}`} className={`${link} [overflow-wrap:anywhere]`}>
             {personalInfo.email}
@@ -69,7 +95,7 @@ export function Footer() {
           </a>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col items-start">
           <span className={heading}>Resume</span>
           <a href={tracks.mobile.cvHref} target="_blank" rel="noopener noreferrer" className={link}>
             Mobile CV
@@ -89,14 +115,14 @@ export function Footer() {
       <div className="wrap flex flex-wrap items-center justify-between gap-4 border-t border-deep-line pb-[100px] pt-7 font-mono text-[11.5px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-deep-muted md:pb-9">
         <span className="flex items-center gap-3">
           <span
-            className="grid h-[22px] w-[22px] flex-none place-items-center rounded bg-accent-light font-heading text-[10px] font-extrabold leading-none tracking-[-0.04em] text-deep"
+            className="grid h-[22px] w-[22px] flex-none place-items-center rounded bg-accent-light font-heading text-[11px] font-extrabold leading-none tracking-[-0.04em] text-deep"
             aria-hidden="true"
           >
             AA
           </span>
           © {new Date().getFullYear()} {personalInfo.name} · All rights reserved
         </span>
-        <a href="#home" className="transition-colors hover:text-accent-light">
+        <a href="#top" className="inline-flex min-h-11 items-center transition-colors hover:text-accent-light">
           Back to top ↑
         </a>
       </div>

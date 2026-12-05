@@ -87,7 +87,7 @@ export function Contact() {
             <div className="flex min-w-0 flex-col gap-1.5">
               <dt className={label}>Email</dt>
               <dd>
-                <a href={mailto} className={`${value} [overflow-wrap:anywhere] hover:opacity-75`}>
+                <a href={mailto} className={`${value} inline-flex min-h-11 items-center [overflow-wrap:anywhere] hover:opacity-75`}>
                   {personalInfo.email}
                 </a>
               </dd>
@@ -99,7 +99,7 @@ export function Contact() {
                   href={wa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${value} hover:opacity-75`}
+                  className={`${value} inline-flex min-h-11 items-center hover:opacity-75`}
                 >
                   {phoneLabel}
                 </a>

@@ -16,12 +16,14 @@ import { Experience } from "@/components/sections/Experience";
 import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
+import { HomeStructuredData } from "@/components/StructuredData";
 
 // Order follows the buyer's questions: what do you ship, show me, what does
 // it cost, how does it run, can I trust it, who are you.
 export default function Home() {
   return (
     <>
+      <HomeStructuredData />
       <ScrollProgress />
       <RevealObserver />
       <Navbar />

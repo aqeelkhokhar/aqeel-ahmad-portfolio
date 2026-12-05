@@ -86,7 +86,7 @@ export function Hero() {
                     aria-checked={track === k}
                     onClick={() => setTrack(k)}
                     className={cn(
-                      "rounded-md px-3 py-1.5 font-mono text-[11px] font-semibold uppercase leading-[1.3] tracking-[0.14em] transition-colors duration-300",
+                      "min-h-11 rounded-md px-4 py-1.5 font-mono text-[11px] font-semibold uppercase leading-[1.3] tracking-[0.14em] transition-colors duration-300",
                       track === k
                         ? "bg-primary text-primary-foreground"
                         : "text-muted-foreground hover:text-foreground"
@@ -130,8 +130,7 @@ export function Hero() {
 
             <p
               key={`${track}-intro`}
-              className="reveal-up mt-[22px] max-w-[58ch] text-[clamp(16.5px,1.2vw,18.5px)] leading-[1.62] text-muted-foreground"
-              style={{ animationDelay: "280ms" }}
+              className="mt-[22px] max-w-[58ch] text-[clamp(16.5px,1.2vw,18.5px)] leading-[1.62] text-muted-foreground"
             >
               {view.intro}
             </p>
@@ -159,7 +158,7 @@ export function Hero() {
             </div>
 
             <div
-              className="reveal-up mt-6 flex flex-wrap gap-x-6 gap-y-2.5"
+              className="reveal-up mt-3 flex flex-wrap gap-x-6"
               style={{ animationDelay: "440ms" }}
             >
               {socialLinks.map((s) => (
@@ -168,7 +167,7 @@ export function Hero() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="label-mono inline-flex items-center gap-1.5 text-[11.5px] text-muted-foreground transition-colors hover:text-primary"
+                  className="label-mono inline-flex min-h-11 items-center gap-1.5 text-[11.5px] text-muted-foreground transition-colors hover:text-primary"
                 >
                   {s.label} <span aria-hidden="true">↗</span>
                 </a>
@@ -207,7 +206,7 @@ export function Hero() {
                     className="reveal-up flex items-baseline justify-between gap-4 py-2.5"
                     style={{ animationDelay: "420ms" }}
                   >
-                    <dt className="label-mono flex-none text-[10.5px] text-muted-foreground">
+                    <dt className="label-mono flex-none text-[11px] text-muted-foreground">
                       Engineer
                     </dt>
                     <dd className="text-right font-heading text-base font-semibold leading-[1.3]">
@@ -220,7 +219,7 @@ export function Hero() {
                       className="reveal-up flex items-baseline justify-between gap-4 border-t border-border py-2.5"
                       style={{ animationDelay: `${490 + i * 70}ms` }}
                     >
-                      <dt className="label-mono flex-none text-[10.5px] text-muted-foreground">
+                      <dt className="label-mono flex-none text-[11px] text-muted-foreground">
                         {row.k}
                       </dt>
                       <dd className="text-right text-sm leading-[1.4]">{row.v}</dd>
@@ -230,7 +229,7 @@ export function Hero() {
                     className="reveal-up flex items-baseline justify-between gap-4 border-t border-border py-2.5"
                     style={{ animationDelay: `${490 + manifest.length * 70}ms` }}
                   >
-                    <dt className="label-mono flex-none text-[10.5px] text-muted-foreground">
+                    <dt className="label-mono flex-none text-[11px] text-muted-foreground">
                       Status
                     </dt>
                     <dd className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold leading-[1.4] text-primary">
@@ -250,7 +249,7 @@ export function Hero() {
                       />
                     ))}
                   </div>
-                  <span className="label-mono text-[10.5px] text-muted-foreground">
+                  <span className="label-mono text-[11px] text-muted-foreground">
                     Est. 2020 · LHE
                   </span>
                 </div>

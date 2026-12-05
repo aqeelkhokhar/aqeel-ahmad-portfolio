@@ -3,7 +3,15 @@
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { useBooking } from "@/components/BookingProvider";
+import Link from "next/link";
 import { services, servicesNote } from "@/data/services";
+import { landingPages, landingPath } from "@/data/landings";
+
+const serviceLinks = [
+  { href: "/mobile", label: "Mobile app development" },
+  { href: "/frontend", label: "Web and frontend development" },
+  ...landingPages.map((p) => ({ href: landingPath(p), label: p.label })),
+];
 import { cn } from "@/lib/utils";
 
 export function Services() {
@@ -38,14 +46,14 @@ export function Services() {
                   >
                     <span
                       className={cn(
-                        "font-mono text-[10.5px] font-medium uppercase leading-[1.4] tracking-[0.16em]",
+                        "font-mono text-[11px] font-medium uppercase leading-[1.4] tracking-[0.16em]",
                         f ? "text-deep-muted" : "text-muted-foreground"
                       )}
                     >
                       {service.timeline}
                     </span>
                     {f && (
-                      <span className="whitespace-nowrap rounded bg-primary px-2 py-1 font-mono text-[10px] font-semibold uppercase leading-[1.3] tracking-[0.14em] text-primary-foreground">
+                      <span className="whitespace-nowrap rounded bg-primary px-2 py-1 font-mono text-[11px] font-semibold uppercase leading-[1.3] tracking-[0.14em] text-primary-foreground">
                         Most booked
                       </span>
                     )}
@@ -124,6 +132,23 @@ export function Services() {
             </p>
           </div>
         </Reveal>
+
+        <nav aria-label="Services in detail" className="mt-8 flex flex-col gap-3.5">
+          <span className="label-mono text-[11.5px] text-muted-foreground">Services in detail</span>
+          <ul className="flex flex-wrap gap-2.5">
+            {serviceLinks.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 text-[15px] font-semibold transition-colors hover:border-primary hover:text-accent-deep"
+                >
+                  {l.label}
+                  <span aria-hidden="true" className="text-primary">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   );

@@ -18,9 +18,9 @@ export type TrackLandingData = {
 export const tracks: Record<"mobile" | "frontend", TrackLandingData> = {
   mobile: {
     path: "/mobile",
-    metaTitle: "Senior Mobile Engineer for React Native, Expo and Flutter Apps | Aqeel Ahmad",
+    metaTitle: "Mobile App Developer for Hire: iOS and Android | Aqeel Ahmad",
     metaDescription:
-      "Hire a senior mobile engineer for React Native, Expo and Flutter. 20+ products shipped across mobile and web, including a patient app with 100K+ downloads. Remote from Lahore, UTC+5.",
+      "Hire a senior mobile app developer for iOS and Android: React Native, Expo and Flutter. A patient app with 100K+ downloads, 20+ products shipped. Remote.",
     eyebrow: "Mobile · React Native · Expo · Flutter",
     headline: "Mobile apps that ship to the stores and stay stable.",
     intro:
@@ -76,9 +76,9 @@ export const tracks: Record<"mobile" | "frontend", TrackLandingData> = {
   },
   frontend: {
     path: "/frontend",
-    metaTitle: "Senior Frontend Engineer for React, Next.js and TypeScript | Aqeel Ahmad",
+    metaTitle: "Frontend and Web Developer: React, Next.js | Aqeel Ahmad",
     metaDescription:
-      "Hire a senior frontend engineer for React, Next.js and TypeScript: admin dashboards, CMS platforms and bilingual English and Arabic sites. Remote from Lahore, UTC+5.",
+      "Hire a senior frontend and web developer for React, Next.js and TypeScript: admin dashboards, CMS platforms and bilingual English and Arabic sites.",
     eyebrow: "Frontend · React · Next.js · TypeScript",
     headline: "Frontends, dashboards and CMS platforms that teams rely on.",
     intro:

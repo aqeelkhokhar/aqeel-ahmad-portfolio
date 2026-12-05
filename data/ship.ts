@@ -13,8 +13,20 @@ export const shipItems: ShipItem[] = [
     text: "Next.js and React, bilingual English and Arabic",
     filter: "Web",
   },
-  { label: "Admin dashboards", text: "Role based panels, analytics and CRM workflows" },
-  { label: "Headless CMS", text: "Content systems that staff publish from" },
-  { label: "Backend APIs", text: "NestJS and PostgreSQL with payments and real time features" },
+  {
+    label: "Admin dashboards",
+    text: "Role based panels, analytics and CRM workflows",
+    href: "/services/admin-dashboard-development",
+  },
+  {
+    label: "Headless CMS",
+    text: "Content systems that staff publish from",
+    href: "/services/headless-cms-development",
+  },
+  {
+    label: "Backend APIs",
+    text: "NestJS and PostgreSQL with payments and real time features",
+    href: "/services/backend-api-development",
+  },
   { label: "AI features", text: "Assistants and generative features inside production apps" },
 ];

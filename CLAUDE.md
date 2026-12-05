@@ -63,6 +63,20 @@ Home page order (see `app/page.tsx`): Hero → release ticker → What I ship �
 - `MobileBookBar` is the phone-only fixed booking bar: visible after the hero, hidden over Contact. The footer adds bottom padding below `md` to clear it.
 - `lib/brand.ts` picks the mono line under the name: the site's own domain once `siteUrl` is a custom domain, a role line while it is a `vercel.app` host.
 
+### Search pages and SEO
+
+Beyond the home page the site has search landing pages, all static and all in `app/sitemap.ts`:
+
+- `/services` (hub), `/services/<slug>` (six services) and `/hire/<slug>` (Gulf, Europe, North America). Content lives in `data/landings.ts` and renders through `components/pages/LandingView.tsx`. **Every claim there must already be backed by `data/projects.ts`, `data/achievements.ts` or `data/services.ts`**; these pages restate verified work for one search intent and never introduce new figures.
+- `/work` (index) and `/work/<slug>` (one case study page per project, generated from `data/projects.ts`). The home page dialog stays; it links to the full page.
+- `/mobile` and `/frontend` are the two broad hubs (`data/tracks.ts`, `components/TrackLanding.tsx`).
+- Shared pieces for these pages are in `components/pages/` (`SubpageHeader`, `Breadcrumbs`, `parts.tsx`). `.hero-grid` is a decorative absolute layer, never a wrapper class.
+- **Metadata goes through `pageMetadata()` in `lib/seo.ts`** so every page keeps the share image and Twitter card (a child `openGraph` replaces the parent one in Next.js). Titles stay within 60 characters and descriptions within 160, and both must be unique per page.
+- **JSON-LD:** the root layout emits Person + WebSite (`StructuredData`); the home page adds ProfilePage, FAQPage and the priced OfferCatalog (`HomeStructuredData`); each subpage emits its own WebPage, Service or CreativeWork, BreadcrumbList and FAQPage via `components/JsonLd.tsx`. `AREA_SERVED` in `lib/seo.ts` lists the target countries.
+- `app/llms.txt/route.ts` serves a plain-text site summary for AI assistants, `app/manifest.ts` the web manifest.
+- New pages need an internal link (footer, `/services` or `/work`), or the audit flags them as orphans.
+- Touch targets are at least 44px tall (`min-h-11`) and no text is below 11px. The hero intro paragraph is the LCP element and must not get an entrance animation.
+
 ### Animation & performance layer
 
 - Section boundaries are crisp hairlines (`border-border`) or a surface change — no seam gradients.
@@ -74,7 +88,7 @@ Home page order (see `app/page.tsx`): Hero → release ticker → What I ship �
 - Framer usage goes through `LazyMotion` (`components/MotionProvider.tsx`, non-strict): import `m` from framer-motion, not `motion`.
 - Interaction primitives live in `components/motion/` (Magnetic, TiltCard, ScrollProgress, CountUp, TimelineFill, Reveal + RevealObserver). Magnetic and TiltCard are gated on fine pointer + `prefers-reduced-motion`. There is no custom cursor. Magnetic sets its own inline `display`, so put responsive `hidden` classes on a wrapper, not on Magnetic.
 - Below-fold sections are wrapped in `.cv-auto` (`content-visibility: auto`) in `app/page.tsx`. Note `innerText` excludes skipped content — use `textContent` when scripting checks.
-- SEO: the canonical URL lives once in `data/personal.ts` (`siteUrl`) and feeds `app/layout.tsx` metadata, `app/robots.ts`, `app/sitemap.ts` and `components/StructuredData.tsx` — change it there if the domain changes. StructuredData emits an `@graph` (Person + WebSite + ProfilePage + FAQPage); the FAQ schema and the visible FAQ section both read `data/faq.ts`, and FAQ answers are intentionally keyword-carrying copy. `metaTitle`/`metaDescription` in `data/personal.ts` are the tuned search snippets. Search Console verification comes from `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` at deploy time.
+- SEO: the canonical URL lives once in `data/personal.ts` (`siteUrl`) and feeds `lib/seo.ts`, `app/layout.tsx` metadata, `app/robots.ts`, `app/sitemap.ts` and all JSON-LD — change it there if the domain changes. The FAQ schema and the visible FAQ section both read `data/faq.ts`, and FAQ answers are intentionally keyword-carrying copy. `metaTitle`/`metaDescription` in `data/personal.ts` are the tuned search snippets. Search Console verification comes from `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` at deploy time.
 
 ### Client-name policy
 
