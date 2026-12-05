@@ -4,49 +4,31 @@
 
 /* ————————————————————————————————————————————————————————————————
    Design system: "The Release Manifest"
-   Warm ink · bone · one international-orange signal. Mono is the
-   data voice (dates, IDs, labels); no gradients, no glows.
+   Paper · deep green ink · one green signal. Light only: dark surfaces
+   (deep) are fixed sections, not a theme. Mono is the data voice
+   (dates, IDs, labels); no gradients, no glows.
    ———————————————————————————————————————————————————————————————— */
 
 @layer base {
   :root {
-    /* Light — warm technical paper */
-    --background: 40 24% 96%;
-    --foreground: 24 12% 9%;
-    --card: 40 30% 99%;
-    --card-foreground: 24 12% 9%;
-    --muted: 38 14% 90%;
-    --muted-foreground: 25 8% 40%;
-    --primary: 19 90% 47%;
-    --primary-foreground: 40 30% 98%;
-    --accent: 19 90% 47%;
-    --accent-foreground: 40 30% 98%;
-    --border: 32 12% 84%;
-    --input: 32 12% 84%;
-    --ring: 19 90% 47%;
+    /* Light: paper and deep green ink */
+    --background: 60 18% 97%;
+    --foreground: 150 19% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 150 19% 11%;
+    --muted: 84 15% 94%;
+    --muted-foreground: 150 6% 38%;
+    --primary: 164 56% 27%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 164 56% 27%;
+    --accent-foreground: 0 0% 100%;
+    --border: 94 11% 88%;
+    --input: 94 11% 88%;
+    --ring: 164 56% 27%;
     --destructive: 0 74% 48%;
     --destructive-foreground: 0 0% 100%;
-    --radius: 0.375rem;
+    --radius: 0.75rem;
     --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .dark {
-    /* Dark — warm ink & bone */
-    --background: 24 10% 7%;
-    --foreground: 36 26% 90%;
-    --card: 26 10% 11%;
-    --card-foreground: 36 26% 90%;
-    --muted: 26 8% 14%;
-    --muted-foreground: 32 8% 62%;
-    --primary: 19 96% 55%;
-    --primary-foreground: 24 10% 6%;
-    --accent: 19 96% 55%;
-    --accent-foreground: 24 10% 6%;
-    --border: 26 8% 17%;
-    --input: 26 8% 17%;
-    --ring: 19 96% 55%;
-    --destructive: 0 63% 50%;
-    --destructive-foreground: 0 0% 100%;
   }
 
   * {
@@ -72,6 +54,28 @@
   /* Mono "manifest voice" for eyebrows, labels and metadata. */
   .label-mono {
     @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em];
+  }
+
+  /* Page column: 1280px max with fluid side padding. */
+  .wrap {
+    @apply mx-auto w-full max-w-[1280px] px-[clamp(16px,4vw,48px)];
+  }
+  .section-y {
+    @apply py-[clamp(72px,9vw,120px)];
+  }
+
+  /* Disclosure: grid rows animate 0fr -> 1fr, content stays in the DOM. */
+  .collapse-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.55s var(--ease-expo);
+  }
+  .collapse-grid[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+  .collapse-grid > * {
+    overflow: hidden;
+    min-height: 0;
   }
 
   .scrollbar-none::-webkit-scrollbar {
@@ -117,7 +121,7 @@
 /* ————— Release ticker (marquee of shipped releases) —————
    Content is rendered twice back-to-back; sliding -50% loops seamlessly. */
 .ticker {
-  animation: ticker-scroll 55s linear infinite;
+  animation: ticker-scroll 140s linear infinite;
 }
 .ticker-wrap:hover .ticker {
   animation-play-state: paused;
@@ -160,9 +164,21 @@
   }
 }
 
-/* ————— FAQ: answer slides in when a <details> opens ————— */
-details[open] .faq-answer {
-  animation: reveal-up 0.45s var(--ease-expo);
+/* ————— Hero backdrop: hairline grid, faded toward the edges ————— */
+.hero-grid {
+  background-image: linear-gradient(hsl(var(--border)) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 72% 38%, #000 10%, transparent 72%);
+  mask-image: radial-gradient(ellipse 70% 70% at 72% 38%, #000 10%, transparent 72%);
+  opacity: 0.55;
+}
+
+/* Dot field behind the featured-work mock screens. */
+.dot-field {
+  background-image: radial-gradient(hsl(var(--border)) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+  opacity: 0.9;
 }
 
 @keyframes bar-rise {

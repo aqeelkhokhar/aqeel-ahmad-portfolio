@@ -94,10 +94,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#14110f" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f5f0" },
-  ],
+  themeColor: "#f8f8f5",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -122,7 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {`window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };`}
         </Script>
         <Script src="/_vercel/insights/script.js" strategy="afterInteractive" defer />
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" disableTransitionOnChange>
           <MotionProvider>
             <BookingProvider>{children}</BookingProvider>
           </MotionProvider>

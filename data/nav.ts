@@ -1,10 +1,11 @@
 import type { NavItem } from "./types";
 
+// ids match the section ids on the home page.
 export const navItems: NavItem[] = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
+  { id: "releases", label: "Work" },
   { id: "services", label: "Services" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
+  { id: "process", label: "Process" },
+  { id: "profile", label: "About" },
+  { id: "changelog", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];

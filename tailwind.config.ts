@@ -27,6 +27,20 @@ const config: Config = {
         accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
+          deep: "#17574A",
+          light: "#7FD3B4",
+        },
+        // Fixed surfaces of the green system (light only, see CLAUDE.md).
+        tint: "#EEF2EC",
+        chip: "#EFF1EC",
+        ink2: "#33403A",
+        amber: "#B8790F",
+        deep: {
+          DEFAULT: "#16201B",
+          2: "#222E28",
+          fg: "#EEF2EC",
+          muted: "#A8B5AE",
+          line: "#2E3A34",
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",

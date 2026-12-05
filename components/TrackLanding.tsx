@@ -149,7 +149,7 @@ export function TrackLanding({ track }: { track: TrackLandingData }) {
               Let us talk about your roadmap.
             </h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">
-              A fixed-scope project from $3,000, a part-time retainer from $2,000 per month, or ongoing support from $25 per hour.
+              A fixed-scope project quoted to your requirements, a monthly engagement from $1,500, or hourly support at $20 per hour.
               Book a 15 minute call or send an email.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">

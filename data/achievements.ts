@@ -1,19 +1,13 @@
-import {
-  Download,
-  Star,
-  Users,
-  Globe2,
-  Rocket,
-  Smartphone,
-} from "lucide-react";
+import { Download, Globe2, Package, Rocket, Smartphone, Store } from "lucide-react";
 import type { Achievement } from "./types";
 
+// Proof of shipping tiles. Store figures were rechecked on 2026-12-05.
 export const achievements: Achievement[] = [
   {
-    metric: "11+",
-    title: "Apps shipped to stores",
+    metric: "20+",
+    title: "Products shipped",
     description:
-      "Delivered cross-platform mobile applications across healthcare, telemedicine, gifting, VPN, attendance, IoT, booking and real-time communication.",
+      "Mobile apps, web platforms, admin dashboards, headless CMS builds and open source libraries, in production since 2020.",
     icon: Rocket,
   },
   {
@@ -24,31 +18,31 @@ export const achievements: Achievement[] = [
     icon: Globe2,
   },
   {
-    metric: "2",
-    title: "Frameworks mastered",
+    metric: "2,000+",
+    title: "People on platforms I built",
     description:
-      "Senior-level depth in both React Native (CLI and Expo) and Flutter, a rare combo that unlocks cross-platform options for any roadmap.",
+      "Admin dashboards and CMS platforms in daily use by hospital staff, built with React and TypeScript and kept stable release after release.",
     icon: Smartphone,
   },
   {
-    metric: "100K+",
-    title: "Downloads on one patient app",
+    metric: "10K+",
+    title: "Downloads on a consumer VPN app",
     description:
-      "A React Native patient app for a Saudi hospital group, live on Google Play and the App Store in English and Arabic, with appointments, payments, teleconsultation and lab results.",
+      "A React Native VPN app on Google Play, with cross platform analytics and subscription stability restored for production releases.",
     icon: Download,
   },
   {
-    metric: "4.9",
-    title: "Rating on Google Play",
+    metric: "12",
+    title: "Apps live on Google Play today",
     description:
-      "From 4,590 reviews on the same patient app, with 4.7 on the App Store. Quality gates and crash monitoring keep releases steady.",
-    icon: Star,
+      "Production apps across healthcare, fintech, VPN, real estate and education, available to download now.",
+    icon: Store,
   },
   {
-    metric: "7",
-    title: "Engineers led",
+    metric: "34",
+    title: "Releases of my open source library on npm",
     description:
-      "Team lead for client delivery: sprint planning, code review, mentoring and the CI/CD gates that every release passes through.",
-    icon: Users,
+      "react-native-highlight-text-view, a native text input with inline highlighting for iOS and Android, MIT licensed.",
+    icon: Package,
   },
 ];

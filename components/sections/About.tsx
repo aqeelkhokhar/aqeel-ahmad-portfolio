@@ -1,48 +1,65 @@
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
+import { Disclosure } from "@/components/Disclosure";
 import { personalInfo } from "@/data/personal";
 
 export function About() {
   const [lede, ...rest] = personalInfo.summary;
 
   return (
-    <section id="about" className="container scroll-mt-20 py-20 sm:py-24">
-      <SectionHeading
-        eyebrow="Profile"
-        title="The engineer behind the releases."
-        description="Architecture, releases and reliability, owned end to end from first commit to store review."
-      />
+    <section id="profile" className="scroll-mt-16">
+      <div className="wrap section-y">
+        <SectionHeading
+          index="06"
+          eyebrow="Profile"
+          title="The engineer behind the releases."
+          description="Architecture, releases and reliability, owned end to end from first commit to store review."
+        />
 
-      <div className="grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <Reveal>
-            <p className="text-lg leading-relaxed text-foreground/90 sm:text-xl">{lede}</p>
-          </Reveal>
-          {rest.map((p, i) => (
-            <Reveal key={i} delay={0.08 * (i + 1)}>
-              <p className="mt-6 text-base leading-relaxed text-muted-foreground">{p}</p>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal className="lg:col-span-5" variant="side" delay={0.1}>
-          <div className="rounded-md border border-border bg-card">
-            <div className="border-b border-border px-6 py-4">
-              <span className="label-mono text-muted-foreground">What you get</span>
-            </div>
-            <ul className="px-6 py-2">
-              {personalInfo.highlights.map((h) => (
-                <li
-                  key={h}
-                  className="flex gap-3 border-b border-border/60 py-4 text-sm leading-relaxed text-foreground/85 last:border-b-0"
-                >
-                  <span className="mt-[7px] h-1.5 w-1.5 flex-shrink-0 bg-primary" aria-hidden="true" />
-                  {h}
-                </li>
-              ))}
-            </ul>
+        <div className="grid items-start gap-x-[clamp(40px,6vw,96px)] gap-y-10 lg:grid-cols-2">
+          <div className="flex flex-col gap-5 text-[17.5px] leading-[1.72] text-ink2">
+            <Reveal as="p">{lede}</Reveal>
+            {rest.length > 0 && (
+              <Disclosure
+                contentClassName="pb-5"
+                closedLabel="Read more"
+                openLabel="Show less"
+                buttonClassName="inline-flex items-center gap-2.5 rounded-lg border border-border bg-card px-4 py-3 text-[14.5px] font-semibold leading-none text-foreground transition-colors hover:border-foreground"
+              >
+                <div className="flex flex-col gap-5">
+                  {rest.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+              </Disclosure>
+            )}
           </div>
-        </Reveal>
+
+          <Reveal
+            variant="side"
+            delay={0.2}
+            className="flex flex-col gap-1.5 rounded-[14px] bg-deep p-[30px] text-deep-fg lg:sticky lg:top-24"
+          >
+            <span className="label-mono mb-3 text-accent-light">What you get</span>
+            {personalInfo.highlights.map((h, i) => (
+              <div key={h} className="flex items-start gap-4 border-t border-deep-line py-[15px]">
+                <span className="flex-none font-mono text-xs font-semibold leading-[1.6] text-accent-light">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="text-[16.5px] font-medium leading-[1.5]">{h}</span>
+              </div>
+            ))}
+            <a
+              href={personalInfo.resumeLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 flex items-center justify-between rounded-lg bg-deep-2 px-[18px] py-4 text-[15px] font-semibold leading-none transition-colors hover:bg-accent-light hover:text-deep"
+            >
+              Download CV
+              <span aria-hidden="true">↓</span>
+            </a>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

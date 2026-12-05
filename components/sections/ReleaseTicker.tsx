@@ -1,28 +1,27 @@
-import { Fragment } from "react";
-import { projects } from "@/data/projects";
+import { projects, releaseId } from "@/data/projects";
 
-// Ambient marquee of real shipped releases. Pure CSS (no hydration), pauses
-// on hover, and reduced motion freezes it via the global media query.
-// aria-hidden: every title also appears in the Projects ledger below.
+// Ambient marquee of real shipped releases on the signal green band. Pure CSS
+// (no hydration), pauses on hover, and reduced motion freezes it via the
+// global media query. aria-hidden: every release also appears in the ledger.
 export function ReleaseTicker() {
-  const items = projects.map((p) => ({ title: p.title, period: p.period.split(" to ")[0] }));
-
   const run = (
-    <div className="flex w-max items-center">
-      {items.map((item, i) => (
-        <Fragment key={`${item.title}-${i}`}>
-          <span className="label-mono flex items-center gap-3 whitespace-nowrap px-7 py-3.5 text-muted-foreground">
-            <span className="h-1.5 w-1.5 flex-shrink-0 bg-primary" aria-hidden="true" />
-            {item.title}
-            <span className="text-muted-foreground/50">{item.period}</span>
-          </span>
-        </Fragment>
+    <div className="flex w-max items-center gap-11 pr-11">
+      {projects.map((p, i) => (
+        <span key={p.slug} className="inline-flex items-center gap-3.5 whitespace-nowrap">
+          <span className="h-[7px] w-[7px] flex-none bg-primary-foreground" />
+          <span className="font-semibold">{releaseId(i)}</span>
+          <span>{p.title}</span>
+          <span className="opacity-65">{p.period}</span>
+        </span>
       ))}
     </div>
   );
 
   return (
-    <div aria-hidden="true" className="ticker-wrap overflow-hidden border-b border-border bg-background">
+    <div
+      aria-hidden="true"
+      className="ticker-wrap overflow-hidden bg-primary py-[15px] font-mono text-[12.5px] font-semibold uppercase leading-none tracking-[0.14em] text-primary-foreground"
+    >
       <div className="ticker flex w-max">
         {run}
         {run}

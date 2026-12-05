@@ -1,10 +1,12 @@
-import { Rocket, Crown, LifeBuoy } from "lucide-react";
+import { Rocket, Crown, Users, LifeBuoy } from "lucide-react";
 import type { Service } from "./types";
 
 export const services: Service[] = [
   {
     title: "Fixed-scope project",
-    price: "From $3,000",
+    price: "Flexible",
+    unit: "Quoted to your requirements",
+    cta: "Get a quote",
     pitch:
       "A clearly scoped build at a fixed price: a feature, an MVP, a marketing site or an admin panel, for mobile or web, shipped with tests and a handover.",
     deliverables: [
@@ -18,8 +20,10 @@ export const services: Service[] = [
     featured: true,
   },
   {
-    title: "Part-time retainer",
-    price: "From $2,000 per month",
+    title: "Part-time engagement",
+    price: "$1,500",
+    unit: "Per month",
+    cta: "Book a part-time call",
     pitch:
       "A senior engineer embedded in your team for about 20 hours a week: architecture, delivery and code review without the full-time hire.",
     deliverables: [
@@ -28,12 +32,30 @@ export const services: Service[] = [
       "Hands-on delivery on mobile, web and the API behind them",
       "Hiring and technical interview support",
     ],
-    timeline: "Ongoing, about 20 hrs per week",
+    timeline: "About 20 hrs per week",
     icon: Crown,
   },
   {
-    title: "Ongoing support",
-    price: "From $25 per hour",
+    title: "Full-time engagement",
+    price: "$3,000",
+    unit: "Per month",
+    cta: "Book a full-time call",
+    pitch:
+      "A senior engineer dedicated to your product full time: architecture, delivery and releases owned end to end, inside your team and your tools.",
+    deliverables: [
+      "Full time on your roadmap, with a generous overlap with your working hours",
+      "Mobile, web and the API behind them, delivered end to end",
+      "CI/CD, code signing and store releases owned",
+      "Sprint leadership, code reviews and mentoring for your engineers",
+    ],
+    timeline: "About 40 hrs per week",
+    icon: Users,
+  },
+  {
+    title: "Hourly support",
+    price: "$20",
+    unit: "Per hour",
+    cta: "Book hourly support",
     pitch:
       "Pay as you go help for a product that is already live: bug fixes, release rescue, store submissions and CI/CD hardening, with no minimum.",
     deliverables: [
@@ -46,3 +68,7 @@ export const services: Service[] = [
     icon: LifeBuoy,
   },
 ];
+
+// Shown under the cards: the published rates cover remote work only.
+export const servicesNote =
+  "These rates are for remote engagements. For onsite roles with relocation support, salary is agreed case by case based on the benefits and perks on offer.";

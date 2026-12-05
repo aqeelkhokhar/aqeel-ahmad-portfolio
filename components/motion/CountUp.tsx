@@ -1,43 +1,60 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 interface CountUpProps {
-  /** Stat value like "6+", "70%", "14+" — leading number animates, the rest is a suffix. */
+  /** Stat value like "20+", "100K+", "2,000+" or "4.9": the number animates,
+      any prefix or suffix stays put. */
   value: string;
   durationMs?: number;
 }
 
-export function CountUp({ value, durationMs = 1400 }: CountUpProps) {
-  const match = value.match(/^(\d+)(.*)$/);
-  const target = match ? parseInt(match[1], 10) : 0;
-  const suffix = match ? match[2] : "";
-  const animatable = Boolean(match);
-
+// The server renders the final value, so the figure is correct without JS and
+// for crawlers; the count only runs once the element scrolls into view.
+export function CountUp({ value, durationMs = 1600 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const reduced = useReducedMotion();
-  const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (!inView || reduced || !animatable) return;
-    const controls = animate(0, target, {
-      duration: durationMs / 1000,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (latest) => setDisplay(Math.round(latest)),
-    });
-    return () => controls.stop();
-  }, [inView, reduced, animatable, target, durationMs]);
+    const el = ref.current;
+    if (!el) return;
+    const m = /^([^\d]*)(\d[\d,.]*)(.*)$/.exec(value);
+    if (!m || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  if (!animatable) return <span ref={ref}>{value}</span>;
+    const raw = m[2];
+    const target = parseFloat(raw.replace(/,/g, ""));
+    const decimals = (raw.split(".")[1] || "").length;
+    const comma = raw.includes(",");
+    const fmt = (v: number) => {
+      const fixed = v.toFixed(decimals);
+      return m[1] + (comma ? Number(fixed).toLocaleString("en-US") : fixed) + m[3];
+    };
 
-  const shown = reduced ? target : display;
+    let raf = 0;
+    let started = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || started) return;
+        started = true;
+        io.disconnect();
+        const t0 = performance.now();
+        const tick = (t: number) => {
+          const p = Math.min(1, (t - t0) / durationMs);
+          el.textContent = fmt(target * (1 - Math.pow(1 - p, 4)));
+          if (p < 1) raf = requestAnimationFrame(tick);
+          else el.textContent = value;
+        };
+        raf = requestAnimationFrame(tick);
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(el);
 
-  return (
-    <span ref={ref}>
-      {shown}
-      {suffix}
-    </span>
-  );
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+      el.textContent = value;
+    };
+  }, [value, durationMs]);
+
+  return <span ref={ref}>{value}</span>;
 }

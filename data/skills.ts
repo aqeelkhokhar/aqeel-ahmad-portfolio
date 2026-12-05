@@ -178,3 +178,21 @@ export const skills: Skill[] = [
     items: ["Xcode", "Android Studio", "Git", "Jira", "Linear", "Agile / Scrum", "Figma", "Zeplin"],
   },
 ];
+
+// Shown up front in the Skills section; the full spec sheet sits behind a
+// disclosure. Every entry also appears in a category above.
+export const coreStack: string[] = [
+  "React Native",
+  "Expo",
+  "Flutter",
+  "TypeScript",
+  "Swift",
+  "Kotlin",
+  "Next.js",
+  "React",
+  "NestJS",
+  "PostgreSQL",
+  "Firebase",
+  "Stripe",
+  "GitHub Actions",
+];

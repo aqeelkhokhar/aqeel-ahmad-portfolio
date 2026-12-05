@@ -20,14 +20,14 @@ export const tracks: Record<"mobile" | "frontend", TrackLandingData> = {
     path: "/mobile",
     metaTitle: "Senior Mobile Engineer for React Native, Expo and Flutter Apps | Aqeel Ahmad",
     metaDescription:
-      "Hire a senior mobile engineer for React Native, Expo and Flutter. 15+ production apps live on the App Store and Google Play, including a patient app with 100K+ downloads. Remote from Lahore, UTC+5.",
+      "Hire a senior mobile engineer for React Native, Expo and Flutter. 20+ products shipped across mobile and web, including a patient app with 100K+ downloads. Remote from Lahore, UTC+5.",
     eyebrow: "Mobile · React Native · Expo · Flutter",
     headline: "Mobile apps that ship to the stores and stay stable.",
     intro:
       "I am a senior mobile engineer and team lead with 7+ years of shipping React Native, Expo and Flutter apps for FinTech, healthcare, real estate, IoT and VPN products. I own architecture, CI/CD and store releases, write native Swift and Kotlin modules where the bridge is not enough, and ship AI features with the OpenAI and Gemini APIs.",
     proof: [
       { value: "7+", label: "Years shipping mobile apps" },
-      { value: "15+", label: "Production apps and platforms" },
+      { value: "20+", label: "Products shipped across mobile and web" },
       { value: "100K+", label: "Downloads on one patient app" },
       { value: "3", label: "Stores: App Store, Google Play, AppGallery" },
     ],

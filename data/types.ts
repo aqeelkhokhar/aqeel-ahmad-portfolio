@@ -35,7 +35,12 @@ export type Stat = {
 
 export type Service = {
   title: string;
+  /** Headline figure, for example "$1,500" or "Flexible". */
   price?: string;
+  /** Mono line under the price, for example "Per month". */
+  unit?: string;
+  /** Booking button label for this engagement. */
+  cta: string;
   pitch: string;
   deliverables: string[];
   timeline: string;
@@ -76,6 +81,8 @@ export type Project = {
   githubUrl?: string;
   caseStudyUrl?: string;
   featured?: boolean;
+  /** One-line outcome shown on the featured card. Falls back to impacts[0]. */
+  result?: string;
 };
 
 export type Achievement = {
@@ -115,6 +122,28 @@ export type Testimonial = {
   company?: string;
   avatar?: string;
   linkedinUrl?: string;
+};
+
+export type ProcessStep = {
+  title: string;
+  duration: string;
+  body: string;
+};
+
+export type ShipItem = {
+  label: string;
+  text: string;
+  /** Ledger filter this cell jumps to, when it maps to one. */
+  filter?: "Mobile" | "Web";
+};
+
+export type ProofCard = {
+  source: string;
+  head: string;
+  text: string;
+  /** External proof link, or a project slug to open its case study. */
+  href?: string;
+  projectSlug?: string;
 };
 
 export type NavItem = {

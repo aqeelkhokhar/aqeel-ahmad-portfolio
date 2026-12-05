@@ -269,6 +269,8 @@ export const projects: Project[] = [
   },
   {
     slug: "clinics-patient-portal",
+    result:
+      "One bilingual portal for a Saudi clinic group across services, branches and departments.",
     title: "Healthcare Clinics Patient Portal",
     period: "2025 to 2026",
     description:
@@ -307,7 +309,6 @@ export const projects: Project[] = [
     role: "Full-Stack Engineer (Contract)",
     company: "Confidential · Gulf Region",
     image: "",
-    featured: true,
     highlights: [
       "**RBAC & operations:** Users, roles and permissions, doctor and branch management, and a React Big Calendar booking view.",
       "**CMS modules:** Blogs, offers, testimonials and landing pages with a WYSIWYG editor and S3-backed asset management.",
@@ -337,6 +338,8 @@ export const projects: Project[] = [
   },
   {
     slug: "fintech-gifting-app",
+    result:
+      "Live on the App Store and Google Play, with Stripe payments, Auth0 and AI written gift messages.",
     title: "FinTech Gifting App",
     period: "Jan 2024 to Present",
     description:
@@ -428,6 +431,8 @@ export const projects: Project[] = [
   },
   {
     slug: "consumer-vpn-app",
+    result:
+      "10,000+ downloads on Google Play, with subscription analytics restored end to end.",
     title: "Consumer VPN App",
     period: "Feb 2026 to Apr 2026",
     description:
@@ -456,6 +461,8 @@ export const projects: Project[] = [
   },
   {
     slug: "healthcare-provider-app",
+    result:
+      "Live on both stores, back on a stable release cadence after a compliance migration.",
     title: "Healthcare Provider App",
     period: "Nov 2025 to Feb 2026",
     description:
@@ -677,6 +684,9 @@ export const projects: Project[] = [
   },
   {
     slug: "hospital-patient-app",
+    result:
+      "100K+ downloads and a 4.9 rating on Google Play from 5,800+ reviews.",
+    featured: true,
     title: "Hospital Group Patient App",
     period: "Sep 2021 to Dec 2023",
     description:
@@ -690,6 +700,7 @@ export const projects: Project[] = [
       "Crash monitoring (Crashlytics, Sentry), release automation and performance optimisation across iOS and Android.",
     ],
     impacts: [
+      "100K+ downloads and a 4.9 rating on Google Play from 5,800+ reviews.",
       "Higher patient retention vs the legacy clinic app.",
       "Faster appointment and refill flows reduced support load.",
     ],
@@ -815,3 +826,29 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+// Order of the featured cards at the top of the Projects section: strongest
+// proof first, mobile before web. Every slug must exist in `projects`.
+export const featuredSlugs: string[] = [
+  "hospital-patient-app",
+  "fintech-gifting-app",
+  "consumer-vpn-app",
+  "healthcare-provider-app",
+  "clinics-patient-portal",
+  "gulf-industrial-website",
+];
+
+// Release IDs run newest-first: the top entry is R-<total>, the last is R-001,
+// so the numbering encodes the real count of shipped products.
+export const releaseId = (index: number) =>
+  `R-${String(projects.length - index).padStart(3, "0")}`;
+
+export type ReleaseType = "Mobile" | "Web" | "Open source";
+
+// Derived from the stack so a new entry can never be filed under the wrong type.
+export const releaseType = (p: Project): ReleaseType =>
+  p.slug.startsWith("rn-")
+    ? "Open source"
+    : p.technologies.some((t) => /react native|expo|flutter|swift|kotlin/i.test(t))
+      ? "Mobile"
+      : "Web";

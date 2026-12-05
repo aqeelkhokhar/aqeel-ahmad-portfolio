@@ -9,7 +9,7 @@ export const personalInfo: PersonalInfo = {
   metaTitle:
     "Aqeel Ahmad | Senior Mobile Engineer · React Native, Flutter & Full Stack Developer",
   metaDescription:
-    "Senior mobile engineer shipping React Native, Flutter and native iOS and Android apps, plus full stack web platforms. 15+ products live in stores. Open for remote contracts.",
+    "Senior mobile engineer shipping React Native, Flutter and native iOS and Android apps, plus full stack web platforms. 20+ products shipped across mobile and web. Open for remote contracts.",
   heroHeadline: ["Blank screen", "to App Store"],
   heroIntro:
     "I am Aqeel Ahmad, senior mobile and full-stack engineer. In 7+ years I have taken products from first commit to production: React Native, Expo and Flutter on mobile; Next.js and NestJS on the web. CI/CD, store compliance and performance owned end to end.",
