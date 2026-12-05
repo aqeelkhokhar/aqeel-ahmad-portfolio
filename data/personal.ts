@@ -5,7 +5,7 @@ export const personalInfo: PersonalInfo = {
   title: "Senior Mobile & Full-Stack Engineer · React Native · Flutter · Next.js",
   tagline:
     "I build mobile apps and web platforms that hold up in production, for startups and product teams. React Native, Flutter and Next.js, from first commit to the store, with CI/CD, SEO and Core Web Vitals handled.",
-  siteUrl: "https://aqeel-ahmad-portfolio.vercel.app",
+  siteUrl: "https://aqeelahmad.dev",
   metaTitle: "Senior Mobile App & Web Developer for Hire | Aqeel Ahmad",
   metaDescription:
     "Senior mobile app and web developer for teams in the Gulf, Europe and North America: React Native, Flutter, Next.js and headless CMS. 20+ products shipped.",
