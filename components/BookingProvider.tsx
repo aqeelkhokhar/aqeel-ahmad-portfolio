@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext } from "react";
 import { personalInfo } from "@/data/personal";
+import { trackVirtual } from "@/components/AnalyticsBridge";
 
 type BookingCtx = {
   open: () => void;
@@ -13,6 +14,7 @@ const Ctx = createContext<BookingCtx | null>(null);
 export function BookingProvider({ children }: { children: React.ReactNode }) {
   // Every "Book a Call" button opens the live Cal.com booking page
   const open = useCallback(() => {
+    trackVirtual("/go/booking");
     window.open(personalInfo.bookingUrl, "_blank", "noopener,noreferrer");
   }, []);
   const close = useCallback(() => {}, []);

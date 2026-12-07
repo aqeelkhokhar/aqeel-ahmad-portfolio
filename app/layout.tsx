@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { BookingProvider } from "@/components/BookingProvider";
 import { MotionProvider } from "@/components/MotionProvider";
 import { StructuredData } from "@/components/StructuredData";
+import { AnalyticsBridge } from "@/components/AnalyticsBridge";
 import { personalInfo } from "@/data/personal";
 import "./globals.css";
 
@@ -122,6 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {`window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };`}
         </Script>
         <Script src="/_vercel/insights/script.js" strategy="afterInteractive" defer />
+        <AnalyticsBridge />
         <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" disableTransitionOnChange>
           <MotionProvider>
             <BookingProvider>{children}</BookingProvider>
